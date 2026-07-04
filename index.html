@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CNES Solar Health</title>
+    <link rel="icon" type="image/x-icon" href="images/CNES01.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo-section">
+
+            <img src="images/CNES01.png"
+                 class="logo">
+
+            <h2>CNES-Solar Health</h2>
+
+        </div>
+
+        <div class="menu-section">
+            <input
+                type="file"
+                id="uploadInput"
+                accept=".xlsx,.xls"
+                hidden>
+
+            <!-- ปุ่ม Upload -->
+            <button class="upload-btn" id="uploadBtn">
+                📂 Upload File
+            </button>
+
+            <button class="tm-btn">
+                🤖 Teachable Machine
+            </button>
+
+        </div>  
+
+    </nav>
+
+    <!-- Header -->
+
+    <section class="header">
+
+        <h1>
+
+            Solar Health Dashboard
+
+        </h1>
+
+        <div class="header-line"></div>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <!-- Zone 3 -->
+    <div class="card zone3">
+
+        <div class="card-title">
+
+            Zone 3 : Fault Detection
+
+        </div>
+
+        <div class="heatmap">
+
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell warning"></div>
+            <div class="cell normal"></div>
+            <div class="cell fault"></div>
+
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell warning"></div>
+            <div class="cell normal"></div>
+
+            <div class="cell fault"></div>
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell warning"></div>
+
+            <div class="cell normal"></div>
+            <div class="cell fault"></div>
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+            <div class="cell normal"></div>
+
+        </div>
+
+        <div class="fault-summary">
+
+            <div class="summary-card">
+
+                <span>Healthy</span>
+
+                <h3>15</h3>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Warning</span>
+
+                <h3>3</h3>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span>Fault</span>
+
+                <h3>2</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card zone1">
+
+        <div class="card-title">
+
+            Zone 1 : Health Index
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="gauge">
+
+                <svg width="220" height="220">
+
+                    <!-- วงพื้นหลัง -->
+
+                    <circle
+
+                        class="bg-circle"
+
+                        cx="110"
+
+                        cy="110"
+
+                        r="85">
+
+                    </circle>
+
+                    <!-- วงเปอร์เซ็นต์ -->
+
+                    <circle
+
+                        class="progress-circle"
+
+                        cx="110"
+
+                        cy="110"
+
+                        r="85">
+
+                    </circle>
+
+                </svg>
+
+                <div class="gauge-text">
+
+                    <h2 id="healthValue">98%</h2>
+
+                    <p>Excellent</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="zone-footer">
+
+            Current System Health
+
+        </div>
+
+    </div>
+
+    <!-- Zone 4 -->
+<div class="card zone4">
+
+    <div class="card-title">
+
+        Zone 4 : Performance Recovery Tracker
+
+    </div>
+
+    <div class="recovery-container">
+
+        <canvas id="recoveryChart"></canvas>
+
+    </div>
+
+    <div class="recovery-info">
+
+        <div class="recovery-box">
+
+            <span>Recovery Rate</span>
+
+            <h3>98.6%</h3>
+
+        </div>
+
+        <div class="recovery-box">
+
+            <span>Recovery Time</span>
+
+            <h3>2.4 hrs</h3>
+
+        </div>
+
+        <div class="recovery-box">
+
+            <span>Recovered Panels</span>
+
+            <h3>18</h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Zone 2 -->
+    <div class="card zone2">
+
+    <div class="card-title">
+
+        Zone 2 : Plant Performance
+
+    </div>
+
+    <div class="performance-container">
+
+        <canvas id="performanceChart"></canvas>
+
+    </div>
+
+    <div class="performance-info">
+
+        <div class="info-box">
+
+            <span>Energy Today</span>
+
+            <h3>5,480 kWh</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>Efficiency</span>
+
+            <h3>98%</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>Energy Loss</span>
+
+            <h3>2%</h3>
+
+        </div>
+
+    </div>
+
+</div>
+        
+
+    </section>
+
+<script src="js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
